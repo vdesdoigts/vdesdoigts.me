@@ -2,13 +2,15 @@ import BackButton from "@/components/BackButton";
 import ExploreListing from "@/components/ExploreListing";
 import Footer from "@/components/Footer";
 import Heading from "@/components/Heading";
+import { buildPageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Explore",
   description:
     "Where I’m exploring ideas, making unfinished side projects and funny stuff.",
-};
+  path: "/explore",
+});
 
 export default async function ExplorePage() {
   return (

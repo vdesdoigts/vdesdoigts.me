@@ -4,12 +4,14 @@ import Heading from "@/components/Heading";
 import WritingListing from "@/components/WritingListing";
 import { Search } from "@/components/searchbar/Search";
 import { allWritings } from "content-collections";
+import { buildPageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Writing",
   description: "Read my thoughts on stuff I like.",
-};
+  path: "/writing",
+});
 
 export default async function WritingPage() {
   return (

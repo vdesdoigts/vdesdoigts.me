@@ -1,4 +1,6 @@
 import { Analytics } from "@vercel/analytics/react";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/seo";
+import type { Metadata } from "next";
 import { Roboto, Roboto_Slab } from "next/font/google";
 import "./globals.css";
 
@@ -24,10 +26,10 @@ const robotoSlab = Roboto_Slab({
   fallback: ["Georgia", "Times New Roman", "serif"],
 });
 
-export const metadata = {
-  title: "Vincent Desdoigts",
-  description:
-    "I'm Vincent, a multidisciplinary developer and creative. With strong skills in development and user experience, I love creating user-friendly interfaces.",
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: { default: SITE_NAME, template: `%s — ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
 };
 
 export default function RootLayout({
