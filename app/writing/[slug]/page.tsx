@@ -13,12 +13,15 @@ export async function generateStaticParams() {
   }));
 }
 
+type PageProps = {
+  params: Promise<{ slug: string }>;
+};
+
 export async function generateMetadata({
   params,
-}: any): Promise<Metadata | undefined> {
-  const post = allWritings.find(
-    (post) => post.slug === params.slug
-  );
+}: PageProps): Promise<Metadata | undefined> {
+  const { slug: requestedSlug } = await params;
+  const post = allWritings.find((post) => post.slug === requestedSlug);
 
   if (!post) {
     return;
@@ -59,10 +62,9 @@ export async function generateMetadata({
   };
 }
 
-export default async function WritingPage({ params }: any) {
-  const post = allWritings.find(
-    (post) => post.slug === params.slug
-  );
+export default async function WritingPage({ params }: PageProps) {
+  const { slug } = await params;
+  const post = allWritings.find((post) => post.slug === slug);
 
   if (!post) {
     notFound();

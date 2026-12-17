@@ -17,8 +17,3 @@
 .c-quick-access {
   filter: drop-shadow(4px 4px 0px #b397fe);
 }
-
-/* rehype-pretty-code wraps blocks in a figure, which prose would give extra margins */
-figure[data-rehype-pretty-code-figure] {
-  margin: 0;
-}

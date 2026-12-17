@@ -6,12 +6,12 @@ export default function QuickAccess() {
       <h2 className="font-serif text-xl">Quick access</h2>
       <ul className="grid grid-cols-1 gap-1 pt-4">
         <li>
-          <a
+          <Link
             className="text-lg font-light hover:text-primary-500"
             href="/explore/genshin-impact-companion"
           >
             Companion tool for Genshin Impact
-          </a>
+          </Link>
         </li>
         <li>
           <a

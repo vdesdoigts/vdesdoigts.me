@@ -3,8 +3,8 @@
 import { useRef, useState } from "react";
 
 export default function useSearchProps() {
-  let buttonRef = useRef<any>();
-  let [open, setOpen] = useState<boolean>(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState<boolean>(false);
 
   return {
     buttonProps: {
@@ -16,8 +16,8 @@ export default function useSearchProps() {
     dialogProps: {
       open,
       setOpen(open: boolean) {
-        let { width, height } = buttonRef?.current?.getBoundingClientRect();
-        if (!open || (width !== 0 && height !== 0)) {
+        const rect = buttonRef.current?.getBoundingClientRect();
+        if (!open || (rect && rect.width !== 0 && rect.height !== 0)) {
           setOpen(open);
         }
       },

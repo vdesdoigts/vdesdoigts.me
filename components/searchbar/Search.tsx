@@ -1,20 +1,25 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import SearchDialog from "./SearchDialog";
 import SearchIcon from "./SearchIcon";
 import useSearchProps from "./useSearchProps";
 
-export function Search() {
-  let [modifierKey, setModifierKey] = useState();
-  let { buttonProps, dialogProps } = useSearchProps();
+function subscribeToNothing() {
+  return () => {};
+}
 
-  useEffect(() => {
-    setModifierKey(
-      // @ts-ignore
-      /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform) ? "⌘" : "Ctrl "
-    );
-  }, []);
+function getModifierKey() {
+  return /(Mac|iPhone|iPod|iPad)/i.test(navigator.platform) ? "⌘" : "Ctrl ";
+}
+
+export function Search() {
+  const modifierKey = useSyncExternalStore(
+    subscribeToNothing,
+    getModifierKey,
+    () => undefined
+  );
+  const { buttonProps, dialogProps } = useSearchProps();
 
   return (
     <>
@@ -44,7 +49,7 @@ export function MobileSearch() {
     <div className="contents lg:hidden">
       <button
         type="button"
-        className="flex h-6 w-6 items-center justify-center rounded-md transition hover:bg-zinc-900/5 dark:hover:bg-white/5 lg:hidden focus:[&:not(:focus-visible)]:outline-none"
+        className="flex h-6 w-6 items-center justify-center rounded-md transition hover:bg-zinc-900/5 lg:hidden dark:hover:bg-white/5 focus:[&:not(:focus-visible)]:outline-none"
         aria-label="Search a story"
         {...buttonProps}
       >

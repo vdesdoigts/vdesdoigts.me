@@ -4,6 +4,8 @@ import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
+import type { Root } from "hast";
+import { visit } from "unist-util-visit";
 import { z } from "zod";
 
 const contentSchema = z.object({
@@ -11,13 +13,24 @@ const contentSchema = z.object({
   publishedAt: z.string().min(1),
   summary: z.string(),
   image: z.string().optional(),
+  content: z.string(),
 });
 
-function defineContentCollection<TName extends string, TTypeName extends string>(
-  name: TName,
-  typeName: TTypeName,
-  directory: string
-) {
+// prose resets the margins of a figure's children, which would collapse code blocks
+function rehypeCodeFigureToDiv() {
+  return (tree: Root) => {
+    visit(tree, "element", (node) => {
+      if ("data-rehype-pretty-code-figure" in node.properties) {
+        node.tagName = "div";
+      }
+    });
+  };
+}
+
+function defineContentCollection<
+  TName extends string,
+  TTypeName extends string
+>(name: TName, typeName: TTypeName, directory: string) {
   return defineCollection({
     name,
     typeName,
@@ -33,6 +46,7 @@ function defineContentCollection<TName extends string, TTypeName extends string>
             rehypePrettyCode,
             { theme: "one-dark-pro", keepBackground: false, grid: false },
           ],
+          rehypeCodeFigureToDiv,
           [rehypeAutolinkHeadings, { properties: { className: ["anchor"] } }],
         ],
       });
@@ -42,8 +56,16 @@ function defineContentCollection<TName extends string, TTypeName extends string>
   });
 }
 
-const writings = defineContentCollection("writings", "Writing", "content/writing");
-const explores = defineContentCollection("explores", "Explore", "content/explore");
+const writings = defineContentCollection(
+  "writings",
+  "Writing",
+  "content/writing"
+);
+const explores = defineContentCollection(
+  "explores",
+  "Explore",
+  "content/explore"
+);
 
 export default defineConfig({
   content: [writings, explores],

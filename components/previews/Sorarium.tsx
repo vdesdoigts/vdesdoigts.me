@@ -2,37 +2,28 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { EffectCards } from "swiper";
+import { EffectCards } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/effect-cards";
-import { Swiper, SwiperSlide } from "swiper/react";
+import { Swiper, SwiperSlide, type SwiperRef } from "swiper/react";
 import "./sorarium.css";
 
 export default function CollectionSwiperItem() {
-  const swiperRef = useRef<any>(null);
+  const swiperRef = useRef<SwiperRef>(null);
   const direction = useRef<"next" | "prev">("next");
   const [hovered, setHovered] = useState<boolean>(false);
 
   useEffect(() => {
-    let timeout: any = null;
-    let interval: any = null;
-
-    if (hovered) {
-      timeout = setTimeout(() => swipe(), 500);
-      interval = setInterval(() => swipe(), 2800);
-    } else {
-      clearTimeout(timeout);
-      clearInterval(interval);
+    if (!hovered) {
+      return;
     }
-    return () => {
-      clearTimeout(timeout);
-      clearInterval(interval);
-    };
-  }, [hovered]);
 
-  const swipe = () => {
-    const swiper = swiperRef.current?.swiper;
-    if (swiper) {
+    const swipe = () => {
+      const swiper = swiperRef.current?.swiper;
+      if (!swiper) {
+        return;
+      }
+
       if (swiper.isEnd) {
         direction.current = "prev";
         swiper.slidePrev();
@@ -44,8 +35,16 @@ export default function CollectionSwiperItem() {
       } else {
         swiper.slidePrev();
       }
-    }
-  };
+    };
+
+    const timeout = setTimeout(swipe, 500);
+    const interval = setInterval(swipe, 2800);
+
+    return () => {
+      clearTimeout(timeout);
+      clearInterval(interval);
+    };
+  }, [hovered]);
 
   const onMouseEnter = () => {
     setHovered(true);
