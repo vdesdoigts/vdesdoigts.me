@@ -1,7 +1,17 @@
 import BackButton from "@/components/BackButton";
 import Footer from "@/components/Footer";
+import { buildPageMetadata } from "@/lib/seo";
 import { DateTime } from "luxon";
+import type { Metadata } from "next";
 import Image from "next/image";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Playgrounds, find players and courts",
+  description:
+    "Find the closest streetball courts near you. Join or organize events, invite your friends, follow other players' activity. Join the growing community and connect with friends and new players wherever you go.",
+  path: "/work/playgrounds",
+  image: "/images/playgrounds/playgrounds-app.png",
+});
 
 export default function Playgrounds() {
   return (

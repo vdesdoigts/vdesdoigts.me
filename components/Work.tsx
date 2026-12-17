@@ -3,6 +3,7 @@ import ShowItem from "@/components/ShowItem";
 import Playgrounds from "@/components/previews/Playgrounds";
 import PremierOctet from "@/components/previews/PremierOctet";
 import ToyLovers from "@/components/previews/ToyLovers";
+import Link from "next/link";
 
 export default function Work() {
   return (
@@ -29,7 +30,7 @@ export default function Work() {
             </a>
           </div>
           <div className="col-span-1">
-            <a href="/work/playgrounds" className="group">
+            <Link href="/work/playgrounds" className="group">
               <ShowItem
                 desc="Find the best streetball court around you"
                 title="Playgrounds"
@@ -38,7 +39,7 @@ export default function Work() {
               >
                 <Playgrounds />
               </ShowItem>
-            </a>
+            </Link>
           </div>
           <div className="col-span-1">
             <a href="https://toylovers.club" className="group" target="_blank">

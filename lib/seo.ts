@@ -1,3 +1,4 @@
+import type { Explore, Writing } from "content-collections";
 import type { Metadata } from "next";
 
 export const SITE_URL = "https://vdesdoigts.me";
@@ -47,6 +48,40 @@ export function buildPageMetadata({
       title,
       description,
       images: [image],
+    },
+  };
+}
+
+export function buildContentMetadata(
+  doc: Writing | Explore,
+  section: ContentSection
+): Metadata {
+  return buildPageMetadata({
+    title: doc.title,
+    description: doc.summary || SITE_DESCRIPTION,
+    path: `/${section}/${doc.slug}`,
+    image: doc.image,
+    publishedTime: doc.publishedAt,
+  });
+}
+
+export function buildContentJsonLd(
+  doc: Writing | Explore,
+  section: ContentSection
+): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": section === "writing" ? "BlogPosting" : "Article",
+    headline: doc.title,
+    datePublished: doc.publishedAt,
+    dateModified: doc.publishedAt,
+    description: doc.summary || SITE_DESCRIPTION,
+    image: absoluteUrl(doc.image ?? DEFAULT_SHARE_IMAGE),
+    url: absoluteUrl(`/${section}/${doc.slug}`),
+    author: {
+      "@type": "Person",
+      name: SITE_NAME,
+      url: SITE_URL,
     },
   };
 }

@@ -1,8 +1,9 @@
-import { Mdx } from "@/components//Mdx";
+import JsonLd from "@/components/JsonLd";
+import { Mdx } from "@/components/Mdx";
+import { buildContentJsonLd, buildContentMetadata } from "@/lib/seo";
 import { allExplores } from "content-collections";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-// import { getTweets } from "lib/twitter";
 import BackButton from "@/components/BackButton";
 import Footer from "@/components/Footer";
 import { DateTime } from "luxon";
@@ -13,6 +14,8 @@ export async function generateStaticParams() {
   }));
 }
 
+export const dynamicParams = false;
+
 type PageProps = {
   params: Promise<{ slug: string }>;
 };
@@ -20,46 +23,14 @@ type PageProps = {
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata | undefined> {
-  const { slug: requestedSlug } = await params;
-  const post = allExplores.find((post) => post.slug === requestedSlug);
+  const { slug } = await params;
+  const post = allExplores.find((post) => post.slug === slug);
 
   if (!post) {
     return;
   }
 
-  const {
-    title,
-    publishedAt: publishedTime,
-    summary: description,
-    image,
-    slug,
-  } = post;
-  const ogImage = image
-    ? `https://vdesdoigts.me${image}`
-    : `https://vdesdoigts.me/api/og?title=${title}`;
-
-  return {
-    title,
-    description,
-    openGraph: {
-      title,
-      description,
-      type: "article",
-      publishedTime,
-      url: `https://vdesdoigts.me/explore/${slug}`,
-      images: [
-        {
-          url: ogImage,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [ogImage],
-    },
-  };
+  return buildContentMetadata(post, "explore");
 }
 
 export default async function ExplorePage({ params }: PageProps) {
@@ -72,9 +43,7 @@ export default async function ExplorePage({ params }: PageProps) {
 
   return (
     <main className="py-3">
-      {/* <script type="application/ld+json">
-        {JSON.stringify(post.structuredData)}
-      </script> */}
+      <JsonLd data={buildContentJsonLd(post, "explore")} />
       <header className="container mx-auto mb-10 max-w-[780px] px-4">
         <div>
           <BackButton href="/explore" />

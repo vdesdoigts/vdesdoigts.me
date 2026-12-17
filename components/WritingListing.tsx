@@ -19,7 +19,7 @@ export default function WritingListing({
             <div className="col-span-1 pt-2 lg:text-right">
               <time
                 className="text-xl font-light text-gray"
-                dateTime="2023-03-30"
+                dateTime={post.publishedAt}
               >
                 {DateTime.fromISO(post.publishedAt)
                   .setLocale("en")
