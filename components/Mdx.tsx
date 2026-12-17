@@ -2,6 +2,7 @@ import LinksBox from "@/components/LinksBox";
 import { MDXContent } from "@content-collections/mdx/react";
 import Image from "next/image";
 import Link from "next/link";
+import type { ComponentProps } from "react";
 
 function Info({ label }: { label: string }) {
   return (
@@ -66,6 +67,28 @@ function RoundedImage(props: any) {
   return <Image alt={props.alt} className="rounded-lg" {...props} />;
 }
 
+function MarkdownImage({
+  src,
+  alt = "",
+  width,
+  height,
+}: ComponentProps<"img">) {
+  if (typeof src !== "string" || !width || !height) {
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img loading="lazy" decoding="async" src={src} alt={alt} />;
+  }
+
+  return (
+    <Image
+      src={src}
+      alt={alt}
+      width={Number(width)}
+      height={Number(height)}
+      sizes="(min-width: 1024px) 1000px, 100vw"
+    />
+  );
+}
+
 function Inner(props: any) {
   return (
     <div className="container mx-auto max-w-[780px] px-4">{props.children}</div>
@@ -106,7 +129,13 @@ function Video({
   height: number;
 }) {
   return (
-    <video width={width} height={height} controls className="w-full">
+    <video
+      width={width}
+      height={height}
+      controls
+      preload="metadata"
+      className="w-full"
+    >
       {mp4Src && <source src={mp4Src} type="video/mp4" />}
       {oggSrc && <source src={oggSrc} type="video/ogg" />}
       Your browser does not support the video tag.
@@ -140,6 +169,8 @@ function VimeoEmbed({ id }: { id: string }) {
       <iframe
         className="absolute h-full w-full"
         src={`https://player.vimeo.com/video/${id}`}
+        title="Vimeo video"
+        loading="lazy"
         allow="autoplay; fullscreen; picture-in-picture"
         allowFullScreen
       />
@@ -150,6 +181,7 @@ function VimeoEmbed({ id }: { id: string }) {
 const components = {
   Info: Info,
   Image: RoundedImage,
+  img: MarkdownImage,
   a: CustomLink,
   MainLink: MainLink,
   Inner,

@@ -49,7 +49,8 @@ export default function Playgrounds() {
         <div className="container mx-auto max-w-[1000px] px-4">
           <div className="mt-8">
             <Image
-              priority
+              preload
+              sizes="(min-width: 1000px) 968px, 100vw"
               width="1400"
               height="1624"
               src="/images/playgrounds/playgrounds-app.png"
@@ -74,42 +75,42 @@ export default function Playgrounds() {
         </div>
         <div className="mx-auto grid max-w-[1000px] grid-cols-1 gap-2 pb-6 pt-4 prose-p:my-0 prose-img:my-0 md:grid-cols-2 lg:grid-cols-3">
           <Image
-            priority
+            sizes="(min-width: 1024px) 333px, (min-width: 768px) 50vw, 100vw"
             width="800"
             height="800"
             src="/images/playgrounds/illu-01.png"
             alt="Playgrounds app illustration by Alexandre Godreau"
           />
           <Image
-            priority
+            sizes="(min-width: 1024px) 333px, (min-width: 768px) 50vw, 100vw"
             width="800"
             height="800"
             src="/images/playgrounds/illu-02.png"
             alt="Playgrounds app illustration by Alexandre Godreau"
           />
           <Image
-            priority
+            sizes="(min-width: 1024px) 333px, (min-width: 768px) 50vw, 100vw"
             width="800"
             height="800"
             src="/images/playgrounds/illu-03.png"
             alt="Playgrounds app illustration by Alexandre Godreau"
           />
           <Image
-            priority
+            sizes="(min-width: 1024px) 333px, (min-width: 768px) 50vw, 100vw"
             width="800"
             height="800"
             src="/images/playgrounds/illu-04.png"
             alt="Playgrounds app illustration by Alexandre Godreau"
           />
           <Image
-            priority
+            sizes="(min-width: 1024px) 333px, (min-width: 768px) 50vw, 100vw"
             width="800"
             height="800"
             src="/images/playgrounds/illu-05.png"
             alt="Playgrounds app illustration by Alexandre Godreau"
           />
           <Image
-            priority
+            sizes="(min-width: 1024px) 333px, (min-width: 768px) 50vw, 100vw"
             width="800"
             height="800"
             src="/images/playgrounds/illu-06.png"
@@ -152,39 +153,42 @@ export default function Playgrounds() {
         </div>
         <div className="mx-auto grid max-w-[1000px] grid-cols-1 gap-2 pb-6 pt-4 prose-p:my-0 prose-img:my-0 md:grid-cols-2 lg:grid-cols-3">
           <Image
+            sizes="(min-width: 1024px) 333px, (min-width: 768px) 50vw, 100vw"
             width="828"
             height="1792"
             src="/images/playgrounds/map.png"
             alt="Search streetbal court screen"
           />
           <Image
+            sizes="(min-width: 1024px) 333px, (min-width: 768px) 50vw, 100vw"
             width="828"
             height="1792"
             src="/images/playgrounds/events.png"
             alt="Events screen"
           />
           <Image
+            sizes="(min-width: 1024px) 333px, (min-width: 768px) 50vw, 100vw"
             width="828"
             height="1792"
             src="/images/playgrounds/event.png"
             alt="Event screen"
           />
           <Image
-            priority
+            sizes="(min-width: 1024px) 333px, (min-width: 768px) 50vw, 100vw"
             width="828"
             height="1792"
             src="/images/playgrounds/feed.png"
             alt="Feed screen"
           />
           <Image
-            priority
+            sizes="(min-width: 1024px) 333px, (min-width: 768px) 50vw, 100vw"
             width="828"
             height="1792"
             src="/images/playgrounds/profile.png"
             alt="Profile screen"
           />
           <Image
-            priority
+            sizes="(min-width: 1024px) 333px, (min-width: 768px) 50vw, 100vw"
             width="828"
             height="1792"
             src="/images/playgrounds/avatar.png"

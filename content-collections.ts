@@ -4,7 +4,9 @@ import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypePrettyCode from "rehype-pretty-code";
 import rehypeSlug from "rehype-slug";
 import remarkGfm from "remark-gfm";
-import type { Root } from "hast";
+import type { Element, Root } from "hast";
+import { imageSizeFromFile } from "image-size/fromFile";
+import path from "node:path";
 import { visit } from "unist-util-visit";
 import { z } from "zod";
 
@@ -24,6 +26,34 @@ function rehypeCodeFigureToDiv() {
         node.tagName = "div";
       }
     });
+  };
+}
+
+function rehypeLocalImageSize() {
+  return async (tree: Root) => {
+    const images: Element[] = [];
+
+    visit(tree, "element", (node) => {
+      if (node.tagName === "img") {
+        images.push(node);
+      }
+    });
+
+    await Promise.all(
+      images.map(async (image) => {
+        const { src } = image.properties;
+
+        if (typeof src !== "string" || !src.startsWith("/")) {
+          return;
+        }
+
+        const { width, height } = await imageSizeFromFile(
+          path.join(process.cwd(), "public", src)
+        );
+        image.properties.width = width;
+        image.properties.height = height;
+      })
+    );
   };
 }
 
@@ -47,6 +77,7 @@ function defineContentCollection<
             { theme: "one-dark-pro", keepBackground: false, grid: false },
           ],
           rehypeCodeFigureToDiv,
+          rehypeLocalImageSize,
           [rehypeAutolinkHeadings, { properties: { className: ["anchor"] } }],
         ],
       });

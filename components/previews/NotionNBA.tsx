@@ -6,6 +6,7 @@ export default function NotionNBA() {
       <Image
         src="/images/notion-nba/notion-nba-bg.png"
         alt="NBA in Notion background"
+        sizes="(min-width: 1024px) 33vw, 100vw"
         width={1226}
         height={922}
       />
@@ -13,6 +14,7 @@ export default function NotionNBA() {
         <Image
           src="/images/notion-nba/notion-nba-icon.png"
           alt="NBA in Notion preview"
+          sizes="(min-width: 1024px) 33vw, 100vw"
           width={1226}
           height={1022}
         />

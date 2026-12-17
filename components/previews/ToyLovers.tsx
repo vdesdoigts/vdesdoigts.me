@@ -6,6 +6,7 @@ export default function NotionNBA() {
       <Image
         src="/images/toy-lovers/toy-lovers-browser.png"
         alt="Browser icon"
+        sizes="(min-width: 1024px) 33vw, 100vw"
         width={1226}
         height={922}
         className="pointer-events-none relative z-10 w-full"
@@ -14,6 +15,7 @@ export default function NotionNBA() {
         <Image
           src="/images/toy-lovers/toy-lovers-bg.png"
           alt="Toy Lovers background"
+          sizes="(min-width: 1024px) 33vw, 100vw"
           width={1226}
           height={922}
         />

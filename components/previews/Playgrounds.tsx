@@ -6,6 +6,7 @@ export default function Playgrounds() {
       <Image
         src="/images/playgrounds/playgrounds-bg.png"
         alt="me"
+        sizes="(min-width: 1024px) 33vw, 100vw"
         width={1226}
         height={922}
       />
@@ -13,6 +14,7 @@ export default function Playgrounds() {
         <Image
           src="/images/playgrounds/playgrounds-icon.png"
           alt="me"
+          sizes="(min-width: 1024px) 33vw, 100vw"
           width={1226}
           height={922}
         />

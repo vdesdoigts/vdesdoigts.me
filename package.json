@@ -17,6 +17,7 @@
     "@headlessui/react": "^2.2.10",
     "@vercel/analytics": "^2.0.1",
     "clsx": "^2.1.1",
+    "image-size": "^2.4.0",
     "luxon": "^3.7.2",
     "next": "^16.5.3",
     "react": "^19.3.1",

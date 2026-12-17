@@ -46,7 +46,8 @@ export default function Hello() {
           <div className="col-span-1 lg:order-first">
             <div className="relative h-full pt-12 lg:pt-0">
               <Image
-                priority
+                preload
+                sizes="(min-width: 1280px) 50vw, (min-width: 1024px) 75vw, 100vw"
                 width="1440"
                 height="1405"
                 src="/assets/avatar-color.png"
@@ -54,7 +55,6 @@ export default function Hello() {
                 className="z-0 w-full max-w-none lg:absolute lg:bottom-[-160px] lg:right-[-70px] lg:w-[225%]
                 xl:bottom-[-150px] xl:right-[-80px] xl:w-[150%]
                 2xl:bottom-[-150px] 2xl:right-[-50px] 2xl:w-[140%]"
-                loading="eager"
               />
             </div>
           </div>

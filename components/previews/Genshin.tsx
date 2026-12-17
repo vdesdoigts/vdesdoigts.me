@@ -10,6 +10,7 @@ export default function GenshinCompanion() {
       <Image
         src="/images/genshin/genshin-browser.png"
         alt="Browser icon"
+        sizes="(min-width: 1024px) 33vw, 100vw"
         width={1226}
         height={922}
         className="pointer-events-none relative z-10 w-full"

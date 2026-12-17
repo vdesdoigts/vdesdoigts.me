@@ -2,18 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Font loading optimization */
-@layer base {
-  html {
-    font-display: swap;
-  }
-
-  /* Ensure text remains visible during font load */
-  body {
-    font-display: swap;
-  }
-}
-
 .c-quick-access {
   filter: drop-shadow(4px 4px 0px #b397fe);
 }

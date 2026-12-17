@@ -6,6 +6,7 @@ export default function PremierOctet() {
       <Image
         src="/images/po/po-bg.png"
         alt="Premier Octet gradient background"
+        sizes="(min-width: 1024px) 33vw, 100vw"
         width={1226}
         height={922}
       />
@@ -13,6 +14,7 @@ export default function PremierOctet() {
         <Image
           src="/images/po/po-icon.png"
           alt="Premier Octet icon"
+          sizes="(min-width: 1024px) 33vw, 100vw"
           width={1226}
           height={922}
         />

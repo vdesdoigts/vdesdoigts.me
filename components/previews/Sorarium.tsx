@@ -59,6 +59,7 @@ export default function CollectionSwiperItem() {
       <Image
         src="/images/sorarium/sorarium-white-bg.png"
         alt="Sorarium gradient background"
+        sizes="(min-width: 1024px) 33vw, 100vw"
         width={1226}
         height={922}
       />
@@ -79,7 +80,6 @@ export default function CollectionSwiperItem() {
           >
             <SwiperSlide>
               <Image
-                priority
                 src="/images/sorarium/lebron-james.webp"
                 width={257}
                 height={416}
@@ -92,7 +92,6 @@ export default function CollectionSwiperItem() {
             </SwiperSlide>
             <SwiperSlide>
               <Image
-                priority
                 src="/images/sorarium/jaylen-brown.webp"
                 width={257}
                 height={416}
@@ -105,7 +104,6 @@ export default function CollectionSwiperItem() {
             </SwiperSlide>
             <SwiperSlide>
               <Image
-                priority
                 src="/images/sorarium/joel-embiid.webp"
                 width={257}
                 height={416}

@@ -6,9 +6,9 @@ import "./globals.css";
 
 const roboto = Roboto({
   variable: "--font-roboto",
-  weight: ["100", "300", "400", "500", "700"],
+  weight: ["300", "400", "500", "700"],
   subsets: ["latin"],
-  display: "block", // Prevents invisible text during font load
+  display: "swap",
   fallback: [
     "system-ui",
     "-apple-system",
@@ -20,9 +20,9 @@ const roboto = Roboto({
 
 const robotoSlab = Roboto_Slab({
   variable: "--font-roboto-slab",
-  weight: ["400", "500", "700"],
+  weight: ["400", "700"],
   subsets: ["latin"],
-  display: "block", // Prevents invisible text during font load
+  display: "swap",
   fallback: ["Georgia", "Times New Roman", "serif"],
 });
 
