@@ -3,7 +3,7 @@ import Footer from "@/components/Footer";
 import Hello from "@/components/Hello";
 import Work from "@/components/Work";
 import Writing from "@/components/Writing";
-import { allWritings } from "contentlayer/generated";
+import { allWritings } from "content-collections";
 
 export default function Home() {
   return (

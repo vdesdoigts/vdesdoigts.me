@@ -1,5 +1,5 @@
 import { Mdx } from "@/components//Mdx";
-import { allExplores } from "contentlayer/generated";
+import { allExplores } from "content-collections";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 // import { getTweets } from "lib/twitter";
@@ -17,7 +17,7 @@ export async function generateMetadata({
   params,
 }: any): Promise<Metadata | undefined> {
   const post = allExplores.find(
-    (post) => post.slug.split("/").pop() === params.slug
+    (post) => post.slug === params.slug
   );
 
   if (!post) {
@@ -43,7 +43,7 @@ export async function generateMetadata({
       description,
       type: "article",
       publishedTime,
-      url: `https://vdesdoigts.me/${slug}`,
+      url: `https://vdesdoigts.me/explore/${slug}`,
       images: [
         {
           url: ogImage,
@@ -61,7 +61,7 @@ export async function generateMetadata({
 
 export default async function ExplorePage({ params }: any) {
   const post = allExplores.find(
-    (post) => post.slug.split("/").pop() === params.slug
+    (post) => post.slug === params.slug
   );
 
   if (!post) {
@@ -96,7 +96,7 @@ export default async function ExplorePage({ params }: any) {
             {post.title}
           </h1>
         </header>
-        <Mdx code={post.body.code} />
+        <Mdx code={post.mdx} />
       </article>
       <Footer />
     </main>

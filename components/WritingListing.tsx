@@ -1,4 +1,4 @@
-import { Writing as IWriting } from "contentlayer/generated";
+import { Writing as IWriting } from "content-collections";
 import { DateTime } from "luxon";
 import Link from "next/link";
 
@@ -13,7 +13,7 @@ export default function WritingListing({
         <Link
           key={post.slug}
           className="mb-4 flex flex-col space-y-1"
-          href={`${post.slug}`}
+          href={`/writing/${post.slug}`}
         >
           <article className="grid w-full grid-cols-1 gap-x-8 gap-y-1 lg:grid-cols-3 lg:gap-y-8">
             <div className="col-span-1 pt-2 lg:text-right">

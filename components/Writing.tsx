@@ -1,6 +1,6 @@
 import Heading from "@/components/Heading";
 import WritingListing from "@/components/WritingListing";
-import { Writing as IWriting } from "contentlayer/generated";
+import { Writing as IWriting } from "content-collections";
 import Link from "next/link";
 
 export default function Writing({ allWritings }: { allWritings: IWriting[] }) {

@@ -1,6 +1,6 @@
 "use client";
 
-import { Writing as IWriting } from "contentlayer/generated";
+import { Writing as IWriting } from "content-collections";
 import { useState } from "react";
 
 export default function useAutocomplete() {

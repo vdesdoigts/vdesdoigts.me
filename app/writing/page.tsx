@@ -3,7 +3,7 @@ import Footer from "@/components/Footer";
 import Heading from "@/components/Heading";
 import WritingListing from "@/components/WritingListing";
 import { Search } from "@/components/searchbar/Search";
-import { allWritings } from "contentlayer/generated";
+import { allWritings } from "content-collections";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {

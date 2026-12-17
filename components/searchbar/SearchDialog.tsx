@@ -1,6 +1,6 @@
 import { Dialog, Transition } from "@headlessui/react";
 import clsx from "clsx";
-import { allWritings } from "contentlayer/generated";
+import { allWritings } from "content-collections";
 import { usePathname } from "next/navigation";
 import { Fragment, useEffect, useRef } from "react";
 import SearchInput from "./SearchInput";

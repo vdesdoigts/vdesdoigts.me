@@ -1,5 +1,5 @@
 import LinksBox from "@/components/LinksBox";
-import { useMDXComponent } from "next-contentlayer/hooks";
+import { MDXContent } from "@content-collections/mdx/react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -167,7 +167,5 @@ interface MdxProps {
 }
 
 export function Mdx({ code }: MdxProps) {
-  const Component = useMDXComponent(code);
-
-  return <Component components={{ ...components }} />;
+  return <MDXContent code={code} components={components} />;
 }

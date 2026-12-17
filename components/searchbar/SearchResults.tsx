@@ -1,7 +1,7 @@
 "use client";
 
 import clsx from "clsx";
-import { Writing as IWriting } from "contentlayer/generated";
+import { Writing as IWriting } from "content-collections";
 import { useId } from "react";
 
 function NoResultsIcon(props: any) {
