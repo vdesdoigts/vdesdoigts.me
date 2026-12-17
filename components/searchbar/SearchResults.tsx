@@ -2,9 +2,9 @@
 
 import clsx from "clsx";
 import { Writing as IWriting } from "content-collections";
-import { useId } from "react";
+import { useId, type ComponentProps } from "react";
 
-function NoResultsIcon(props: any) {
+function NoResultsIcon(props: ComponentProps<"svg">) {
   return (
     <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" {...props}>
       <path

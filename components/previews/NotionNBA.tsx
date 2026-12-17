@@ -5,7 +5,7 @@ export default function NotionNBA() {
     <div className="relative w-full overflow-hidden">
       <Image
         src="/images/notion-nba/notion-nba-bg.png"
-        alt="NBA in Notion background"
+        alt=""
         sizes="(min-width: 1024px) 33vw, 100vw"
         width={1226}
         height={922}

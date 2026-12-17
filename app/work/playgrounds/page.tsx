@@ -221,17 +221,26 @@ export default function Playgrounds() {
               <a
                 href="https://github.com/gorhom/react-native-bottom-sheet"
                 target="_blank"
+                rel="noopener noreferrer"
               >
                 @gorhom/bottom-sheet
               </a>
             </li>
             <li>
-              <a href="https://reactnavigation.org/" target="_blank">
+              <a
+                href="https://reactnavigation.org/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 @react-navigation
               </a>
             </li>
             <li>
-              <a href="https://turfjs.org/docs/" target="_blank">
+              <a
+                href="https://turfjs.org/docs/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 @turf
               </a>
             </li>
@@ -239,6 +248,7 @@ export default function Playgrounds() {
               <a
                 href="https://github.com/react-native-maps/react-native-maps"
                 target="_blank"
+                rel="noopener noreferrer"
               >
                 react-native-maps
               </a>
@@ -247,6 +257,7 @@ export default function Playgrounds() {
               <a
                 href="https://github.com/meliorence/react-native-snap-carousel"
                 target="_blank"
+                rel="noopener noreferrer"
               >
                 react-native-snap-carousel
               </a>
@@ -275,27 +286,6 @@ export default function Playgrounds() {
             endeavors.
           </p>
         </div>
-        {/* <div className="container mx-auto max-w-[780px] px-4">
-          <div className="pt-16">
-            <LinksBox
-              title="Links"
-              links={[
-                {
-                  label: "App Store (not available anymore)",
-                  url: "https://apps.apple.com/app/id1624112205",
-                },
-                {
-                  label: "Google Play",
-                  url: "https://play.google.com/store/apps/details?id=com.vdesdoigts.playgrounds",
-                },
-                {
-                  label: "Behance",
-                  url: "https://www.behance.net/gallery/162470931/Playgrounds-Find-players-and-courts",
-                },
-              ]}
-            />
-          </div>
-        </div> */}
       </article>
       <Footer />
     </main>

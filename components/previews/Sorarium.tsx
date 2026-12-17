@@ -58,7 +58,7 @@ export default function CollectionSwiperItem() {
     <div className="relative w-full">
       <Image
         src="/images/sorarium/sorarium-white-bg.png"
-        alt="Sorarium gradient background"
+        alt=""
         sizes="(min-width: 1024px) 33vw, 100vw"
         width={1226}
         height={922}
@@ -81,37 +81,37 @@ export default function CollectionSwiperItem() {
             <SwiperSlide>
               <Image
                 src="/images/sorarium/lebron-james.webp"
+                alt="LeBron James Sorare card"
                 width={257}
                 height={416}
                 style={{
                   maxWidth: "100%",
                   height: "auto",
                 }}
-                alt="Coucou"
               />
             </SwiperSlide>
             <SwiperSlide>
               <Image
                 src="/images/sorarium/jaylen-brown.webp"
+                alt="Jaylen Brown Sorare card"
                 width={257}
                 height={416}
                 style={{
                   maxWidth: "100%",
                   height: "auto",
                 }}
-                alt="Coucou"
               />
             </SwiperSlide>
             <SwiperSlide>
               <Image
                 src="/images/sorarium/joel-embiid.webp"
+                alt="Joel Embiid Sorare card"
                 width={257}
                 height={416}
                 style={{
                   maxWidth: "100%",
                   height: "auto",
                 }}
-                alt="Coucou"
               />
             </SwiperSlide>
           </Swiper>

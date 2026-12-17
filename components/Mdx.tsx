@@ -1,8 +1,12 @@
 import LinksBox from "@/components/LinksBox";
 import { MDXContent } from "@content-collections/mdx/react";
+import clsx from "clsx";
 import Image from "next/image";
 import Link from "next/link";
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactNode } from "react";
+
+const mainLinkClassName =
+  "inline-flex items-center gap-2 text-primary-500 transition-all hover:translate-x-1";
 
 function Info({ label }: { label: string }) {
   return (
@@ -18,53 +22,60 @@ function Info({ label }: { label: string }) {
   );
 }
 
-const CustomLink = (props: any) => {
-  const href = props.href;
-
+function CustomLink({ href = "", children, ...props }: ComponentProps<"a">) {
   if (href.startsWith("/")) {
     return (
       <Link href={href} {...props}>
-        {props.children}
+        {children}
       </Link>
     );
   }
 
   if (href.startsWith("#")) {
-    return <a {...props} />;
+    return (
+      <a href={href} {...props}>
+        {children}
+      </a>
+    );
   }
 
-  return <a target="_blank" rel="noopener noreferrer" {...props} />;
-};
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" {...props}>
+      {children}
+    </a>
+  );
+}
 
-const MainLink = ({ label, ...props }: any) => {
-  const href = props.href;
+function MainLink({ href, label }: { href: string; label: string }) {
+  const content = (
+    <>
+      <span className="inline-block text-lg">→</span>{" "}
+      <span className="inline-block text-lg font-light">{label}</span>
+    </>
+  );
 
   if (href.startsWith("/")) {
     return (
-      <Link
-        href={href}
-        className="inline-flex items-center gap-2 text-primary-500 transition-all hover:translate-x-1"
-      >
-        <span className="inline-block text-lg">→</span>{" "}
-        <span className="inline-block text-lg font-light">{label}</span>
+      <Link href={href} className={mainLinkClassName}>
+        {content}
       </Link>
     );
   }
 
   return (
     <a
-      {...props}
+      href={href}
       target="_blank"
-      className="inline-flex items-center gap-2 text-primary-500 transition-all hover:translate-x-1"
+      rel="noopener noreferrer"
+      className={mainLinkClassName}
     >
-      <span className="inline-block text-lg">→</span>{" "}
-      <span className="inline-block text-lg font-light">{label}</span>
+      {content}
     </a>
   );
-};
+}
 
-function RoundedImage(props: any) {
-  return <Image alt={props.alt} className="rounded-lg" {...props} />;
+function RoundedImage({ alt, ...props }: ComponentProps<typeof Image>) {
+  return <Image alt={alt} className="rounded-lg" {...props} />;
 }
 
 function MarkdownImage({
@@ -89,30 +100,35 @@ function MarkdownImage({
   );
 }
 
-function Inner(props: any) {
+function Inner({ children }: { children: ReactNode }) {
+  return <div className="container mx-auto max-w-[780px] px-4">{children}</div>;
+}
+
+function LargeInner({ children }: { children: ReactNode }) {
   return (
-    <div className="container mx-auto max-w-[780px] px-4">{props.children}</div>
+    <div className="container mx-auto max-w-[1000px] px-4">{children}</div>
   );
 }
 
-function LargeInner(props: any) {
-  return (
-    <div className="container mx-auto max-w-[1000px] px-4">
-      {props.children}
-    </div>
-  );
-}
-
-function Box(props: any) {
+function Box(props: ComponentProps<"div">) {
   return <div {...props} />;
 }
 
-function ImageGrid(props: any) {
+function ImageGrid({
+  className,
+  children,
+}: {
+  className?: string;
+  children: ReactNode;
+}) {
   return (
     <div
-      className={`mx-auto grid max-w-[1000px] grid-cols-1 gap-2 pb-6 pt-4 prose-p:my-0 prose-img:my-0 md:grid-cols-2 ${props.className}`}
+      className={clsx(
+        "mx-auto grid max-w-[1000px] grid-cols-1 gap-2 pb-6 pt-4 prose-p:my-0 prose-img:my-0 md:grid-cols-2",
+        className
+      )}
     >
-      {props.children}
+      {children}
     </div>
   );
 }
@@ -123,10 +139,10 @@ function Video({
   width = 320,
   height = 240,
 }: {
-  mp4Src: string;
-  oggSrc: string;
-  width: number;
-  height: number;
+  mp4Src?: string;
+  oggSrc?: string;
+  width?: number;
+  height?: number;
 }) {
   return (
     <video
@@ -145,20 +161,17 @@ function Video({
 
 function FolderGrid({
   links,
-  ...props
+  children,
 }: {
-  links: {
-    label: string;
-    url: string;
-  }[];
-  children: any;
+  links: ComponentProps<typeof LinksBox>["links"];
+  children: ReactNode;
 }) {
   return (
     <div className="mx-auto grid max-w-[1100px] grid-cols-1 gap-2 pb-6 pt-4 prose-p:my-0 prose-img:my-0 md:grid-cols-7">
       <div className="col-span-1 md:col-span-2">
         <LinksBox links={links} />
       </div>
-      <div className="col-span-1 md:col-span-5">{props.children}</div>
+      <div className="col-span-1 md:col-span-5">{children}</div>
     </div>
   );
 }
@@ -179,11 +192,11 @@ function VimeoEmbed({ id }: { id: string }) {
 }
 
 const components = {
-  Info: Info,
+  Info,
   Image: RoundedImage,
   img: MarkdownImage,
   a: CustomLink,
-  MainLink: MainLink,
+  MainLink,
   Inner,
   LargeInner,
   ImageGrid,
@@ -194,10 +207,6 @@ const components = {
   VimeoEmbed,
 };
 
-interface MdxProps {
-  code: string;
-}
-
-export function Mdx({ code }: MdxProps) {
+export function Mdx({ code }: { code: string }) {
   return <MDXContent code={code} components={components} />;
 }

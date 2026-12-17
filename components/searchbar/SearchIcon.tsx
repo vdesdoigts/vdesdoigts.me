@@ -1,6 +1,8 @@
 "use client";
 
-export default function SearchIcon(props: any) {
+import type { ComponentProps } from "react";
+
+export default function SearchIcon(props: ComponentProps<"svg">) {
   return (
     <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" {...props}>
       <path

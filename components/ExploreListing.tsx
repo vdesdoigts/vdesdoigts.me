@@ -12,6 +12,7 @@ export default function ExploreListing() {
         <Link
           href="https://www.notion.so/vdesdoigts/The-Great-NBA-Dashboard-2b9d968e8b37494ba0ff943e8f42aa8d?pvs=4"
           target="_blank"
+          rel="noopener noreferrer"
         >
           <ShowItem
             desc="Season games, teams and players in Notion"

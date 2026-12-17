@@ -41,21 +41,3 @@ export function Search() {
     </>
   );
 }
-
-export function MobileSearch() {
-  let { buttonProps, dialogProps } = useSearchProps();
-
-  return (
-    <div className="contents lg:hidden">
-      <button
-        type="button"
-        className="flex h-6 w-6 items-center justify-center rounded-md transition hover:bg-zinc-900/5 lg:hidden dark:hover:bg-white/5 focus:[&:not(:focus-visible)]:outline-none"
-        aria-label="Search a story"
-        {...buttonProps}
-      >
-        <SearchIcon className="h-5 w-5 stroke-zinc-900 dark:stroke-white" />
-      </button>
-      <SearchDialog className="lg:hidden" {...dialogProps} />
-    </div>
-  );
-}

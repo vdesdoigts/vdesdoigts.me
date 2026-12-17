@@ -5,7 +5,7 @@ export default function PremierOctet() {
     <div className="relative w-full">
       <Image
         src="/images/po/po-bg.png"
-        alt="Premier Octet gradient background"
+        alt=""
         sizes="(min-width: 1024px) 33vw, 100vw"
         width={1226}
         height={922}

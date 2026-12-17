@@ -6,10 +6,9 @@ import {
 } from "@headlessui/react";
 import clsx from "clsx";
 import { allWritings } from "content-collections";
-import { Fragment, useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import SearchInput from "./SearchInput";
 import SearchResults from "./SearchResults";
-import useAutocomplete from "./useAutocomplete";
 
 interface SearchDialogProps {
   className?: string;
@@ -23,7 +22,7 @@ export default function SearchDialog({
   setOpen,
 }: SearchDialogProps) {
   const inputRef = useRef<HTMLInputElement>(null);
-  const { query, setQuery } = useAutocomplete();
+  const [query, setQuery] = useState("");
 
   useEffect(() => {
     if (open) {

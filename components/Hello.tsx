@@ -33,6 +33,7 @@ export default function Hello() {
                   <a
                     href="https://premieroctet.com"
                     target="_blank"
+                    rel="noopener noreferrer"
                     className="transition-colors hover:text-primary-500"
                   >
                     Premier Octet

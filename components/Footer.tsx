@@ -7,6 +7,7 @@ export default function Footer() {
           <a
             href="https://twitter.com/vdesdoigts"
             target="_blank"
+            rel="noopener noreferrer"
             className="transition-color duration-700 hover:text-primary-500"
           >
             Twitter
@@ -16,6 +17,7 @@ export default function Footer() {
           <a
             href="https://github.com/vdesdoigts/"
             target="_blank"
+            rel="noopener noreferrer"
             className="transition-color duration-700 hover:text-primary-500"
           >
             GitHub

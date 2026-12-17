@@ -17,13 +17,13 @@ export default function Work() {
             <a
               href="https://premieroctet.com"
               target="_blank"
+              rel="noopener noreferrer"
               className="group"
             >
               <ShowItem
                 desc="Web and mobile application development"
                 title="Premier Octet"
                 url="premieroctet.com"
-                // color="[#5057F2]"
               >
                 <PremierOctet />
               </ShowItem>
@@ -35,14 +35,18 @@ export default function Work() {
                 desc="Find the best streetball court around you"
                 title="Playgrounds"
                 url="vdesdoigts.me/playgrounds"
-                // color="[#F06400]"
               >
                 <Playgrounds />
               </ShowItem>
             </Link>
           </div>
           <div className="col-span-1">
-            <a href="https://toylovers.club" className="group" target="_blank">
+            <a
+              href="https://toylovers.club"
+              className="group"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <ShowItem
                 desc="Online magazine about toy photography"
                 title="Toy Lovers"
